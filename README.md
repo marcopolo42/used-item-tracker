@@ -31,7 +31,7 @@ Leave SSH running and open [http://127.0.0.1:8787](http://127.0.0.1:8787) in you
 
 ## Serve over HTTPS
 
-Point your hostname at the VPS with a DNS A record and make TCP ports 80 and 443 reachable. The [Caddy configuration](deploy/Caddyfile) for `anibis.marco42.ch` proxies requests over HTTPS to the loopback listener while preserving the tracker login. Caddy obtains and renews the certificate automatically. Change the hostname when deploying under another domain.
+Point your hostname at the VPS with a DNS A record and make TCP ports 80 and 443 reachable. The [Caddy configuration](deploy/Caddyfile) for `anibis.marco42.ch` proxies requests over HTTPS to the loopback listener while preserving the tracker login. Caddy obtains and renews the Let’s Encrypt certificate automatically. Change the hostname when deploying under another domain.
 
 On a dedicated Debian VPS with Caddy installed, use the included file.
 
