@@ -27,7 +27,21 @@ Run this on your computer using the same SSH host and username you normally use 
 ssh -N -L 8787:127.0.0.1:8787 debian@YOUR_VPS
 ```
 
-Leave SSH running and open [http://127.0.0.1:8787](http://127.0.0.1:8787) in your browser. You can also use an existing HTTPS reverse proxy pointed at `127.0.0.1:8787`. Use a dedicated hostname and allow request bodies of at least 12 MiB for photo uploads.
+Leave SSH running and open [http://127.0.0.1:8787](http://127.0.0.1:8787) in your browser.
+
+## Serve over HTTPS
+
+Point your hostname at the VPS with a DNS A record and make TCP ports 80 and 443 reachable. The [Caddy configuration](deploy/Caddyfile) for `anibis.marco42.ch` proxies requests over HTTPS to the loopback listener while preserving the tracker login. Caddy obtains and renews the certificate automatically. Change the hostname when deploying under another domain.
+
+On a dedicated Debian VPS with Caddy installed, use the included file.
+
+```sh
+sudo install -m 0644 deploy/Caddyfile /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
+```
+
+If Caddy already serves other sites, add the tracker block to the existing configuration. With another HTTPS reverse proxy, allow request bodies of at least 12 MiB for photo uploads.
 
 ## Run at startup
 
