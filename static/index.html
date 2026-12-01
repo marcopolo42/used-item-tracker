@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Used Item Tracker</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-inner">
+      <a class="brand" href="/"><span class="brand-icon" aria-hidden="true"></span>Used Item Tracker</a>
+      <span class="header-note">Sales inventory</span>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="page-heading">
+      <div>
+        <h1>Your items</h1>
+        <p>Keep track of what you’re selling and what you’ve asked for it.</p>
+      </div>
+      <button class="primary" id="add-item" type="button"><span aria-hidden="true">+</span> Add item</button>
+    </div>
+
+    <section class="inventory" aria-label="Inventory">
+      <div class="toolbar">
+        <div id="status-filters" class="filters" role="group" aria-label="Filter by status">
+          <button type="button" data-filter="all" aria-pressed="true">All <span></span></button>
+          <button type="button" data-filter="listed" aria-pressed="false">Listed <span></span></button>
+          <button type="button" data-filter="draft" aria-pressed="false">Draft <span></span></button>
+          <button type="button" data-filter="sold" aria-pressed="false">Sold <span></span></button>
+        </div>
+        <label class="search"><span class="sr-only">Search items</span><input id="search" type="search" placeholder="Search items"></label>
+      </div>
+      <div class="table-header">
+        <span id="result-count" role="status"></span>
+        <label class="sort-label" for="sort">Sort by
+          <select id="sort">
+            <option value="newest">Newest added</option>
+            <option value="oldest">Longest listed</option>
+            <option value="title">Item name</option>
+          </select>
+        </label>
+      </div>
+      <p class="error page-error" id="page-error" role="alert" hidden></p>
+      <div class="table-wrap" id="table-wrap" hidden>
+        <table>
+          <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Anibis</th><th scope="col">Ricardo</th><th scope="col">Listed for</th></tr></thead>
+          <tbody id="item-rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty">
+        <strong>Loading your items…</strong>
+      </div>
+      <noscript><p class="page-error">Enable JavaScript to manage your items.</p></noscript>
+    </section>
+  </main>
+
+  <dialog id="item-detail" aria-labelledby="detail-title">
+    <header class="dialog-header">
+      <div>
+        <div id="detail-status"></div>
+        <h2 id="detail-title"></h2>
+      </div>
+      <button type="button" class="icon-button" data-close aria-label="Close item">×</button>
+    </header>
+    <div class="dialog-body" id="detail-body"></div>
+  </dialog>
+
+  <dialog id="item-editor" class="editor" aria-labelledby="editor-title">
+    <header class="dialog-header">
+      <h2 id="editor-title">Add item</h2>
+      <button type="button" class="icon-button" data-close aria-label="Close editor">×</button>
+    </header>
+    <form id="item-form">
+      <div class="dialog-body form-fields">
+        <label>Listing title<input name="title" maxlength="160" required autofocus></label>
+        <div class="field-pair">
+          <label>Category<input name="category" maxlength="80" placeholder="e.g. Furniture"></label>
+          <label>Condition<select name="condition">
+            <option value="">Select condition</option><option>New</option><option>Like new</option><option>Good</option><option>Fair</option><option>For parts</option>
+          </select></label>
+        </div>
+        <label>Description<textarea name="description" rows="5" maxlength="10000"></textarea></label>
+        <div class="field-pair">
+          <label>Location<input name="location" maxlength="100" placeholder="e.g. Zürich"></label>
+          <label>Pickup or shipping<input name="delivery" maxlength="250"></label>
+        </div>
+        <label>Private notes<textarea name="notes" rows="3" maxlength="5000"></textarea></label>
+        <p id="item-form-error" class="error" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-footer">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save item</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="listing-editor" class="editor" aria-labelledby="listing-title">
+    <header class="dialog-header">
+      <h2 id="listing-title"></h2>
+      <button type="button" class="icon-button" data-close aria-label="Close listing editor">×</button>
+    </header>
+    <form id="listing-form">
+      <div class="dialog-body form-fields">
+        <label>Asking price (CHF)<input name="price" type="text" inputmode="decimal" maxlength="20" placeholder="0.00" required autofocus></label>
+        <label id="listed-date">Date first listed<input name="listed_on" type="date" required></label>
+        <label id="price-date">Date price changed<input name="effective_on" type="date"></label>
+        <label>Listing link <span class="optional">(optional)</span><input name="url" type="url" maxlength="1000" placeholder="https://"></label>
+        <p id="listing-form-error" class="error" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-footer">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save listing</button>
+      </footer>
+    </form>
+  </dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
